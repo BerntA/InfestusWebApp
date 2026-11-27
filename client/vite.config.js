@@ -5,6 +5,7 @@ import path from 'path'
 export default defineConfig({
   plugins: [plugin()],
   server: {
+    host: true,
     port: 8080,
     proxy: {
       '/api': {
@@ -16,7 +17,7 @@ export default defineConfig({
   },
   resolve: {
     alias: [
-      { find: '@', replacement: path.resolve(__dirname, 'src') },
+      { find: '@', replacement: path.resolve(import.meta.dirname, 'src') },
     ],
   },
 })
