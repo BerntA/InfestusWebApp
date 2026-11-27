@@ -53,10 +53,6 @@ services.AddScoped<ArmoryService>();
 services.AddScoped<KeyAuthService>();
 services.AddHostedService<GameDataWorker>();
 
-#if !DEBUG
-builder.WebHost.UseUrls("http://0.0.0.0:8080");
-#endif
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -65,7 +61,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    //app.UseHsts();
+    app.UseHsts();
 }
 
 app.UseDefaultFiles();
@@ -75,7 +71,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 app.UseAntiforgery();
 
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
